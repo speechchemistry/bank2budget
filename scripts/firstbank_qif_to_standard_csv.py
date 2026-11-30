@@ -1,3 +1,8 @@
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["quiffen", "pandas"]
+# ///
+
 # This script converts the firstbank.qif file (Quicken Interchange Format) into a standardized CSV file
 
 # import quiffen library
