@@ -69,6 +69,12 @@ transaction:
 Whenever duplicates are found, a warning on stderr says how many there were,
 in which files, and what was done with them.
 
+**ID clash check.** Rows that share an ID should also have the same `Day`,
+`Transaction_description` and `Debit_positive_amount_in_original_currency`. If
+any of these differ, the rows are treated as different transactions, not
+duplicates, and a warning on stderr names both rows. This could happen, for
+example, if a statement's row numbering restarts within a month.
+
 ### Steps, in priority order (the first step that gives an answer wins)
 
 0. **Same transaction already in history.** If a duplicate (see above) has a
