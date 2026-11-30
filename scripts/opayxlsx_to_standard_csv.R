@@ -16,6 +16,12 @@ p <- add_argument(
   help = "exchange rate i.e. equivalent amount to one British pound",
   default = 1
 )
+p <- add_argument(
+  p,
+  "--account",
+  help = "account name to put in the Account column e.g. Opay-Tim",
+  default = "Opay"
+)
 argv <- parse_args(p)
 
 parse_opay_amount <- function(x) {
@@ -50,7 +56,7 @@ transactions_clean <- transactions |>
     Day = day(dmy_hms(`Trans. Date`)),
     Month = month(dmy_hms(`Trans. Date`)),
     Year = year(dmy_hms(`Trans. Date`)),
-    Account = "Opay",
+    Account = argv$account,
     Transaction_type = as.character(Channel),
     Transaction_description = as.character(Description),
     Category = NA_character_,
