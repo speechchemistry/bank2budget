@@ -9,6 +9,7 @@ Utilities for converting bank statement exports into a consistent CSV format for
 - `scripts/firstbank_qif_to_standard_csv.py`: Converts FirstBank QIF exports directly into the standard CSV format.
 - `scripts/wuki_2025xlsx_to_standard_csv.R`: Converts WUKI 2025 monthly Excel statement into the standard CSV format.
 - `scripts/opayxlsx_to_standard_csv.R`: Converts OPay Excel statement XLSX into the standard CSV format.
+- `scripts/lloydscredit_csv_to_standard_csv.R`: Converts Lloyds credit card CSV exports into the standard CSV format.
 
 ## Acknowledgements
 
