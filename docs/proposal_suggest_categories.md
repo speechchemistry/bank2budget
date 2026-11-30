@@ -48,8 +48,9 @@ standard-format CSV after the per-bank converters.
 - `--history`: one or more past standard-format CSVs with categories filled in.
 
 "History" below means the categorised rows in the `--history` files, plus any
-rows in the input that already have a category. Machine-filled rows that haven't
-been reviewed yet don't count (see Output).
+rows in the input that already have a category. Machine-filled rows count too:
+the whole output is reviewed and corrected before it is used as history (see
+Output).
 
 ### Duplicate rows
 The input and history can overlap, e.g. when the input covers several months
@@ -75,39 +76,46 @@ any of these differ, the rows are treated as different transactions, not
 duplicates, and a warning on stderr names both rows. This could happen, for
 example, if a statement's row numbering restarts within a month.
 
-### Steps, in priority order (the first step that gives an answer wins)
+### Steps, in order (each step only sees rows still unfilled)
 
 0. **Same transaction already in history.** If a duplicate (see above) has a
    category in history, use it (source `history_duplicate`).
-1. **Transfer pairing.** Anywhere in the input file, and also against the
-   last few days of history before the input starts (to catch pairs that cross
-   from history into the input), match a debit in one of our accounts with a credit in
-   another of our accounts:
-   - amounts equal in original currency, **or** equal in GBP within ~1–2% (for
-     exchange-rate differences on international transfers);
+1. **Exact history match** on (`Account`, `Transaction_description`). Use the
+   most common category, and record how consistent it is (e.g. `14/14`).
+2. **Payee history match** on (`Account`, direction, normalised payee), first
+   with the memo (the last field of the description) when there is one, then
+   without. The normalisation is generic (no bank-specific formats): strip noise
+   prefixes, split into fields on `/`, `|` and `*`, drop words containing digits,
+   take the first field of at least 4 characters. Direction (debit or credit) is
+   part of the key.
+   If steps 1 or 2 give `financial service` for a row that looks like a transfer,
+   the row is not filled yet; it goes on to step 3.
+3. **Transfer pairing**, only for rows still blank. Match a debit in one of our
+   accounts with a credit in another of our accounts (one-to-one, over all
+   input and history rows, so a new blank can't steal a partner that already
+   has its true pair):
+   - amounts equal in original currency, **or** equal in GBP within ~2% (for
+     exchange-rate differences on international transfers) when both descriptions
+     look like transfers;
    - dates within ~3 days. The credit often arrives *before* the UK card
      debit is posted, so the window must work in both directions.
-   Fill both rows with `financial service` (source `transfer_pair`).
-   If one side already has a category, only the empty side is filled, and its
-   note names the partner and that category. If the partner's category isn't
-   `financial service`, a note is also appended to the partner's `Comments`
-   (e.g. `[auto-category check: transfer partner of <row> but categorised
-   <category>]`) and a warning goes to stderr, because the transfer probably
-   won't net to zero.
-   Rows that look like transfers (e.g. "Transfer from <our own name>", known
-   transfer providers) but have no partner are not guessed; they get a note
-   saying so.
-2. **Exact history match** on (`Account`, `Transaction_description`). Use the
-   most common category, and record how consistent it is (e.g. `14/14`).
-3. **Payee history match** on (`Account`, normalised payee). Payee is
-   extracted per bank format: FirstBank `POS TRAN-…` / `FIP:MB:…/<name>/`,
-   OPay `Transfer to <name> | bank | account | note`, Lloyds merchant text. Drop
-   reference numbers and dates.
-4. **(Not now; maybe later) LLM suggestion** for anything still blank. Send the
+   Then, by the partner's category:
+   - `financial service`: fill the blank row with `financial service`
+     (source `transfer_pair`);
+   - also blank: fill both;
+   - anything else: **leave the blank row blank**, with a note naming the
+     partner and its category, and a check note on the partner and a warning on
+     stderr, because the transfer probably won't net to zero.
+   Rows that look like transfers but have no partner are not guessed; they get a
+   note saying so.
+4. Otherwise leave `Category` blank and add a note saying no match was found.
+5. **Pairing check**, over all rows: when both sides of a pair are categorised
+   and exactly one is `financial service`, a check note is added to the input
+   row(s) and a warning goes to stderr.
+6. **(Not now; maybe later) LLM suggestion** for anything still blank. Send the
    category list, the row, the OPay note, and the most similar past rows.
    This sends transaction details to an external API, so it must be opt-in
    (e.g. `--llm` flag) and off by default.
-5. Otherwise leave `Category` blank and add a note saying no match was found.
 
 ### Output
 The output CSV is written to stdout, so it can be redirected to a file
@@ -120,13 +128,14 @@ extra columns.
   `Category`, and appends a caveat to `Comments` saying the category was
   machine-filled, how, and how confident it is, e.g.
   `[auto-category: exact 14/14]`, `[auto-category: payee 3/5]`,
-  `[auto-category: transfer_pair with Lloyds 2026-…]`,
-  `[auto-category: llm]` or `[auto-category: none]`.
+  `[auto-category: transfer_pair with Lloyds 5/3/2026 row 12]`
+  or `[auto-category: none]`.
 - **Low confidence is still filled.** For now the best guess is always written,
   even when history is split (e.g. `payee 1/3`); the note shows the ratio so
   it can be checked. A minimum-confidence threshold could be added later.
 - **Non-empty `Category`:** never changed. The only note it can get is the
-  transfer-partner check above.
+  transfer-partner check above, e.g.
+  `[auto-category check: transfer partner Lloyds 5/3/2026 row 12 but categorised food]`.
 - **Never delete data.** No input value is removed or overwritten. Notes are
   only ever *appended* to `Comments`, after any existing text with a `; `
   separator. Every input row appears in the output, in the same order.
@@ -136,12 +145,10 @@ extra columns.
   since cleared its `Category`: the row stays blank. To have the script fill
   it again, the user deletes the note as well.
 
-The user reviews the output in a spreadsheet by filtering `Comments` for
-`[auto-category:`, focusing on low-confidence, `llm` and `none` rows. They
-correct the category where needed and may delete the caveat once they're happy
-with it. The reviewed file becomes history for the next run, so suggestions
-improve over time. Machine-filled rows that still have the caveat are left
-out of history, so that unreviewed guesses don't reinforce themselves.
+The user reviews the whole output in a spreadsheet, focusing on the rows whose
+`Comments` contain `[auto-category` (especially low-confidence and `none` rows),
+corrects wrong categories and keeps the notes. The reviewed file becomes history
+for the next run, so suggestions improve over time.
 
 ### Normalisation
 - Trim whitespace from history categories (e.g. `"food "` vs `"food"`).
