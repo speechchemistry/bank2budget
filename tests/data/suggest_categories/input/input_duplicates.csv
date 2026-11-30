@@ -1,0 +1,9 @@
+Day,Month,Year,Account,Transaction_type,Transaction_description,Category,Debit_positive_amount_in_GBP,Comments,Original_statement_row_number,Debit_positive_amount_in_original_currency,Exchange_rate_for_one_GBP
+3,3,2026,Lloyds,TXN,DUP SHOP A,,10,,1,10,1
+5,3,2026,Lloyds,TXN,SOME DUP ITEM,,10,,2,10,1
+6,3,2026,Lloyds,TXN,INPUT DUP SHOP,,10,,3,10,1
+6,3,2026,Lloyds,TXN,INPUT DUP SHOP,,10,,3,10,1
+6,3,2026,Lloyds,TXN,CATEGORISED DUP,books,10,,4,10,1
+6,3,2026,Lloyds,TXN,CATEGORISED DUP,books,10,,4,10,1
+7,3,2026,Lloyds,TXN,CLASH ONE,,10,,5,10,1
+8,3,2026,Lloyds,TXN,CLASH TWO,,10,,5,10,1

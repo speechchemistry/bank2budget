@@ -1,0 +1,16 @@
+Day,Month,Year,Account,Transaction_type,Transaction_description,Category,Debit_positive_amount_in_GBP,Comments,Original_statement_row_number,Debit_positive_amount_in_original_currency,Exchange_rate_for_one_GBP
+1,1,2026,FirstBank,TXN,POS TRAN-ACME FOODS LIMITED L/XX/NG/29052025,food,4,,1,10000,2500
+2,1,2026,FirstBank,TXN,POS TRAN-Acme Foods Limited L/LA/NG/11052026,food,4,,2,10000,2500
+3,1,2026,FirstBank,TXN,FIP:MB:ACC/JANE  DOE/FBNMOBILE:JANE  DOE/MEAT,food,4,,3,10000,2500
+4,1,2026,FirstBank,TXN,FIP:MB:OPY/JANE  DOE/JANE  DOE/WAGE AND LOAN,wages,4,,4,10000,2500
+5,1,2026,FirstBank,TXN,FBNMOBILE:JANE DOE/Rent,rent ,4,,5,10000,2500
+6,1,2026,FirstBank,TXN,Stamp Duty Charge on 6 TXNS FRM 03-01-2026 to 05-0,financial service,0.05,,6,100,2500
+7,1,2026,OPay,TXN,Transfer to JANE DOE | OPay | 9012345678 | veg,food,4,,1,10000,2500
+8,1,2026,Lloyds,TXN,TESCO STORES 6401,food,10,,1,10,1
+9,1,2026,Lloyds,TXN,AMAZON* R80PI5IW5,shopping,10,,2,10,1
+10,1,2026,Lloyds,TXN,PAYEE SPLIT LTD,food,10,,3,10,1
+11,1,2026,Lloyds,TXN,PAYEE SPLIT LTD,clothes,10,,4,10,1
+12,1,2026,Lloyds,TXN,PAYEE SPLIT LTD,clothes,10,,5,10,1
+13,1,2026,Lloyds,TXN,NNPC FUEL CARD TOPUP,petrol,10,,6,10,1
+14,1,2026,Lloyds,TXN,SIMPLE SHOP,food,10,[auto-category: exact 2/2],7,10,1
+15,1,2026,Lloyds,TXN,TransferGo*SOMEONE ELSE,financial service,10,,8,10,1

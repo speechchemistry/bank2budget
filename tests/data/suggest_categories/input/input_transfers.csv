@@ -1,0 +1,17 @@
+Day,Month,Year,Account,Transaction_type,Transaction_description,Category,Debit_positive_amount_in_GBP,Comments,Original_statement_row_number,Debit_positive_amount_in_original_currency,Exchange_rate_for_one_GBP
+5,1,2026,FirstBank,TXN,FT TO OWN NAME,,8,,101,20000,2500
+5,1,2026,OPay,TXN,Transfer from OWN NAME,,-8,,101,-20000,2500
+10,1,2026,Lloyds,TXN,TransferGo*OWN NAME,,100,,102,100,1
+8,1,2026,FirstBank,TXN,FIP:PGT/OWN NAME,,-99,,102,-250000,2500
+31,1,2026,FirstBank,TXN,FT TO OWN NAME,,20,,103,50000,2500
+2,2,2026,OPay,TXN,Transfer from OWN NAME,,-20,,102,-50000,2500
+12,1,2026,Lloyds,TXN,COFFEE SHOP,,30,,103,30,1
+12,1,2026,FirstBank,TXN,REFUND FROM SHOP,,-30,,104,-75000,2500
+15,1,2026,Lloyds,TXN,TransferGo*SOMEONE ELSE,,77,,104,77,1
+18,1,2026,FirstBank,TXN,FT TO OWN NAME,,12,,105,30000,2500
+18,1,2026,OPay,TXN,Transfer from OWN NAME,financial service,-12,,103,-30000,2500
+20,1,2026,FirstBank,TXN,FT TO OWN NAME,,16,,106,40000,2500
+20,1,2026,OPay,TXN,Transfer from OWN NAME,food,-16,,104,-40000,2500
+1,1,2026,FirstBank,TXN,FT TO OWN NAME,,3,,107,7000,2500
+25,1,2026,Lloyds,TXN,TransferGo*OTHER NAME,financial service,50,,105,50,1
+25,1,2026,FirstBank,TXN,FIP:PGT/OTHER NAME,gifts,-50,,108,-125000,2500

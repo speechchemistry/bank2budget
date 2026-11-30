@@ -1,0 +1,2 @@
+Day,Month,Year,Account,Transaction_type,Transaction_description,Category,Debit_positive_amount_in_GBP,Comments,Original_statement_row_number,Debit_positive_amount_in_original_currency,Exchange_rate_for_one_GBP
+3,3,2026,Lloyds,TXN,DUP SHOP A,,10,,1,10,1
