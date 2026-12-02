@@ -73,8 +73,17 @@ in which files, and what was done with them.
 **ID clash check.** Rows that share an ID should also have the same `Day`,
 `Transaction_description` and `Debit_positive_amount_in_original_currency`. If
 any of these differ, the rows are treated as different transactions, not
-duplicates, and a warning on stderr names both rows. This could happen, for
-example, if a statement's row numbering restarts within a month.
+duplicates, and a warning on stderr names both rows.
+
+The ID assumes that a row's transaction month is also its statement month. That
+isn't always true: a bank can issue a correction on a later statement dated in
+an earlier month (seen in a real run: an April-dated payment and reversal on the
+May statement, numbered 1 and 2, clashing with April's own rows 1 and 2). The
+same happens if a statement's numbering restarts within a month, or if rows are
+added by hand. The clash check handles these safely, so the warning is
+informational and nothing needs fixing. If it becomes too noisy, the options are
+a statement identifier column in the standard format (the proper fix, but it
+changes every converter) or renumbering the odd rows in the history file.
 
 ### Steps, in order (each step only sees rows still unfilled)
 

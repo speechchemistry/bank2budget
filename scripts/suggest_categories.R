@@ -242,7 +242,7 @@ clashes <- all_rows |>
     "'", Transaction_description, "' (day ", Day, ", ", .src, ")", collapse = " and "
   ), .groups = "drop")
 for (i in seq_len(nrow(clashes))) {
-  warn("ID clash, treated as different transactions: ", clashes$.id[i], " is used by ",
+  warn("ID clash (e.g. a correction dated in an earlier month than its statement), treated as different transactions: ", clashes$.id[i], " is used by ",
        clashes$text[i])
 }
 
